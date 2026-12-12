@@ -199,7 +199,7 @@ export default function TimesheetPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-page-title text-slate-900 dark:text-slate-100">
             Timesheet
@@ -207,7 +207,7 @@ export default function TimesheetPage() {
           <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{periodLabel}</p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setExportOpen(true)}>
+          <Button variant="outline" onClick={() => setExportOpen(true)}>
             <FileDown className="h-4 w-4" />
             Export
           </Button>
@@ -237,7 +237,7 @@ export default function TimesheetPage() {
         />
       </div>
 
-      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <CompactMetric label="Total logged" value={formatDuration(totalHours)} />
         <CompactMetric label="Entries" value={String(filtered.length)} />
         <CompactMetric label="Working days" value={String(dayGroups.length)} />
@@ -352,7 +352,7 @@ function DayGroups({ groups }: { groups: { date: string; entries: WorkEntry[]; t
                 {formatLongDate(group.date)}
               </span>
               {group.date === todayISO() && (
-                <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
+                <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                   Today
                 </span>
               )}
@@ -413,9 +413,9 @@ function WeeklySheet({ entries, focus }: { entries: WorkEntry[]; focus: string }
             const dayTotal = entries.filter((e) => e.workDate === d).reduce((s, e) => s + e.hours, 0);
             return (
               <div key={d} className="text-center">
-                <p className="text-[10px] font-semibold uppercase text-ink-muted">{dayLabels[i]}</p>
+                <p className="text-xs font-semibold uppercase text-ink-muted">{dayLabels[i]}</p>
                 <p className="text-tabular text-xs font-semibold text-slate-700 dark:text-slate-200">{Number(d.slice(8, 10))}</p>
-                <p className="text-tabular text-[10px] font-medium text-slate-500">{formatDuration(dayTotal)}</p>
+                <p className="text-tabular text-xs font-medium text-ink-muted">{formatDuration(dayTotal)}</p>
               </div>
             );
           })}
@@ -440,7 +440,7 @@ function FragmentRow({ h, start, entries }: { h: number; start: string; entries:
 
   return (
     <>
-      <div className="flex items-start justify-end pr-2 text-[11px] text-ink-muted">{String(h).padStart(2, "0")}</div>
+      <div className="flex items-start justify-end pr-2 text-xs text-ink-muted">{String(h).padStart(2, "0")}</div>
       {[0, 1, 2, 3, 4, 5, 6].map((i) => {
         const day = addDaysISO(start, i);
         const entry = rowEntry(day);
@@ -448,7 +448,7 @@ function FragmentRow({ h, start, entries }: { h: number; start: string; entries:
           <div key={i} className="h-12 rounded-md border border-slate-200 bg-slate-100/60 dark:border-slate-800 dark:bg-slate-900/40">
             {entry && (
               <div className="m-1 h-[calc(100%-8px)] rounded bg-brand-500/20 px-2 py-1">
-                <p className="truncate text-[11px] font-semibold text-brand-700 dark:text-brand-300">{entry.project}</p>
+                <p className="truncate text-xs font-semibold text-brand-700 dark:text-brand-300">{entry.project}</p>
               </div>
             )}
           </div>

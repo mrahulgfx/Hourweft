@@ -143,15 +143,15 @@ export default function SettingsPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="mb-6">
+      <div className="mb-10">
         <h1 className="text-page-title text-slate-900 dark:text-slate-100">Settings</h1>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
           Manage your profile and preferences.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
+        <div className="space-y-10">
           <SectionCard icon={UserCircle2} title="Profile" description="Used as your display name and on exports.">
             <SettingRow label="Name" htmlFor="employeeName" error={errors.employeeName?.message}>
               <Input id="employeeName" placeholder="Your full name" {...register("employeeName")} />

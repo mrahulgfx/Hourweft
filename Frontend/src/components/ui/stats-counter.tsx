@@ -26,7 +26,8 @@ export default function StatsCounter({
 }: StatsCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduceMotion = useReducedMotion();
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  // Vertical-only margin: a -100px side margin hid numbers near the edge on phones, leaving them at 0.
+  const isInView = useInView(ref, { once: true, margin: "-100px 0px" });
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, { duration: duration * 1000, bounce: 0 });
   const [displayValue, setDisplayValue] = useState(0);

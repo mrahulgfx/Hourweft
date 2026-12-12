@@ -50,7 +50,7 @@ export function EntryRow({ entry, onEdit, onDelete, onDuplicate, showCategory = 
             {entry.project}
           </span>
           {showCategory && (
-            <span className="hidden shrink-0 rounded-full bg-card px-2 py-0.5 text-[11px] font-medium text-ink-secondary sm:inline">
+            <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-ink-secondary sm:inline dark:bg-raised">
               {entry.category}
             </span>
           )}

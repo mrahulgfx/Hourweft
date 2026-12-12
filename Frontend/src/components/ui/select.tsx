@@ -14,7 +14,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           className={cn(
-            "flex h-10 w-full appearance-none rounded-xl border border-slate-200 bg-card px-3.5 pr-9 py-2 text-sm shadow-sm transition-colors focus-visible:border-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-100",
+            "flex h-10 w-full appearance-none rounded-xl border border-slate-300 bg-card px-3.5 pr-9 py-2 text-sm shadow-sm transition-colors focus-visible:border-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15 disabled:cursor-not-allowed disabled:opacity-50 hover:border-slate-400 dark:border-slate-700 dark:bg-white/[0.04] dark:hover:border-slate-600 dark:text-slate-100",
             error && "border-red-500",
             className
           )}

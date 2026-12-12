@@ -52,7 +52,7 @@ export function WeeklyChart({
 
   return (
     <div>
-      <div className="mb-5 flex items-center justify-between">
+      <div className="mb-4 flex items-start justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-500/15">
             <TrendingUp className="h-4 w-4 text-brand-600 dark:text-brand-400" />
@@ -71,7 +71,8 @@ export function WeeklyChart({
         </span>
       </div>
 
-      <div className="flex h-36 items-end gap-2 sm:gap-3">
+      {/* Columns must stretch to the full row height, or each bar track collapses to 0px. */}
+      <div className="flex h-36 gap-2 sm:gap-3">
         {days.map((day) => {
           const pct = day.hours === 0 ? 0 : Math.max(10, (day.hours / max) * 100);
           const isOver = day.hours > dailyTarget;
@@ -94,7 +95,7 @@ export function WeeklyChart({
               </div>
               <span
                 className={cn(
-                  "text-[10px] font-semibold uppercase tracking-wide",
+                  "text-xs font-semibold uppercase tracking-wide",
                   day.isToday ? "text-brand-600 dark:text-brand-400" : "text-ink-muted"
                 )}
               >

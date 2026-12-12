@@ -27,7 +27,7 @@ export function FilterPopover({ filters, onApply }: FilterPopoverProps) {
   return (
     <PopoverPrimitive.Root>
       <PopoverPrimitive.Trigger asChild>
-        <Button variant="outline" size="sm" className="relative">
+        <Button variant="outline" className="relative">
           <Filter className="h-4 w-4" />
           Filter
           {activeCount > 0 && (

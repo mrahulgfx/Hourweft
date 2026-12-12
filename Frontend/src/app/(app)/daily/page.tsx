@@ -87,7 +87,7 @@ export default function DailyLogPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-page-title text-slate-900 dark:text-slate-100">
             Daily Log
@@ -136,7 +136,7 @@ export default function DailyLogPage() {
         </div>
       )}
 
-      <Card className="mt-6 p-5">
+      <Card className="mt-10 p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-section-heading text-slate-900 dark:text-slate-100">
             Daily Timeline
@@ -152,8 +152,8 @@ export default function DailyLogPage() {
         )}
       </Card>
 
-      <div className="mt-6">
-        <h2 className="mb-2 text-section-heading text-slate-900 dark:text-slate-100">
+      <div className="mt-10">
+        <h2 className="mb-4 text-section-heading text-slate-900 dark:text-slate-100">
           Detailed Log
         </h2>
         {entries.length === 0 ? (

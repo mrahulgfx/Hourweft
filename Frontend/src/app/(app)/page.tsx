@@ -133,7 +133,7 @@ export default function DashboardPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-page-title text-slate-900 dark:text-slate-100">
             {firstName ? (
@@ -192,9 +192,9 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_17rem]">
+      <div className="mt-10 grid gap-4 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_17rem]">
         <Card className="p-5">
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-1 flex items-center justify-between">
             <h2 className="text-section-heading text-slate-900 dark:text-slate-100">
               Today&apos;s Timeline
             </h2>
@@ -202,7 +202,7 @@ export default function DashboardPage() {
               {formatDuration(todayTotal)}
             </span>
           </div>
-          <p className="mb-3 text-xs text-ink-muted">09:00 — 18:00</p>
+          <p className="mb-4 text-xs text-ink-muted">09:00 — 18:00</p>
           {todayEntries.some((e) => e.startTime && e.endTime) ? (
             <TodayTimeline entries={todayEntries} />
           ) : (
@@ -210,12 +210,6 @@ export default function DashboardPage() {
               Add start/end times to your entries to see them on a timeline.
             </p>
           )}
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-ink-muted dark:border-slate-800 dark:text-slate-500">
-            <span>09:00</span>
-            <span>12:00</span>
-            <span>15:00</span>
-            <span>18:00</span>
-          </div>
         </Card>
 
         <Card className="p-5">
@@ -233,8 +227,8 @@ export default function DashboardPage() {
         )}
       </div>
 
-      <div className="mt-6">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="mt-10">
+        <div className="mb-4 flex items-center justify-between">
           <h2 className="text-section-heading text-slate-900 dark:text-slate-100">
             Today&apos;s Work
           </h2>

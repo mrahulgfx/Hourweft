@@ -147,6 +147,21 @@ body {
   color: var(--color-ink);
 }
 
+/* Tailwind v4 dropped the pointer cursor on buttons; every clickable element gets it back. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="combobox"],
+  select:not(:disabled),
+  summary,
+  a[href] {
+    cursor: pointer;
+  }
+}
+
 ::selection {
   background-color: #bfdbfe;
 }

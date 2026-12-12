@@ -65,7 +65,7 @@ export function ProgressRing({ value, target, label }: ProgressRingProps) {
             </span>
             <span
               className={cn(
-                "text-[10px] font-semibold uppercase tracking-wide",
+                "text-xs font-semibold uppercase tracking-wide",
                 isOvertime ? "text-overtime" : "text-brand-600 dark:text-brand-400"
               )}
             >

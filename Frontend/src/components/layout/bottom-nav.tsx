@@ -27,7 +27,7 @@ export function BottomNav() {
           <button
             onClick={() => openAdd()}
             aria-label="Add work entry"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white shadow-sm transition-transform active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white shadow-sm transition-transform hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-page active:scale-95"
           >
             <Plus className="h-5 w-5" />
           </button>
@@ -51,7 +51,7 @@ function BottomNavItem({
     <Link
       href={item.href}
       className={cn(
-        "flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition-colors",
+        "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
         active ? "text-brand-600 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"
       )}
     >

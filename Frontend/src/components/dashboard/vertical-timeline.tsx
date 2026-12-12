@@ -52,7 +52,7 @@ export function VerticalTimeline({ entries }: { entries: WorkEntry[] }) {
                   </div>
                   <p className="mt-1 truncate text-sm text-slate-600 dark:text-slate-400">{entry.description}</p>
                   <div className="mt-1 flex items-center justify-between">
-                    <span className="text-[11px] text-ink-muted">{entry.category}</span>
+                    <span className="text-xs text-ink-muted">{entry.category}</span>
                     <span className="text-tabular text-sm font-semibold text-slate-700 dark:text-slate-200">
                       {formatDuration(entry.hours)}
                     </span>

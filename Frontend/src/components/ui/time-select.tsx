@@ -38,12 +38,12 @@ export function TimeSelect({ id, value, onChange, placeholder = "Select time", i
       <SelectPrimitive.Trigger
         id={id}
         className={cn(
-          "flex h-10 w-full items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm shadow-sm transition-colors",
+          "flex h-10 w-full items-center gap-2 rounded-xl border border-slate-300 bg-card px-3 text-sm shadow-sm transition-colors",
           "hover:border-slate-400 focus-visible:border-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30",
           "disabled:cursor-not-allowed disabled:opacity-50",
-          "dark:bg-raised dark:hover:border-slate-600",
+          "dark:border-slate-700 dark:bg-raised dark:hover:border-slate-600",
           invalid && "border-red-400",
-          !value && "text-slate-400 dark:text-slate-500"
+          !value && "text-slate-500 dark:text-slate-400"
         )}
       >
         <Clock3 className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />

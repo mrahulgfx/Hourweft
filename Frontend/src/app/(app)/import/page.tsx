@@ -126,7 +126,7 @@ export default function ImportPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="mb-6">
+      <div className="mb-10">
         <h1 className="text-page-title text-slate-900 dark:text-slate-100">Import Timesheet</h1>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
           Dump historical timesheets (Excel or PDF) so they get stored as real entries you can export later.
@@ -154,7 +154,7 @@ export default function ImportPage() {
           <p className="mt-4 text-sm font-semibold text-slate-700 dark:text-slate-200">
             {parsing ? "Parsing file…" : "Drop a timesheet file here, or browse"}
           </p>
-          <p className="mt-1 text-xs text-ink-muted">
+          <p className="mt-1 text-sm text-ink-muted">
             Supports .xlsx and .pdf exported from this app or similar monthly timesheets
           </p>
           <input
