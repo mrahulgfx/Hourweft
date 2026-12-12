@@ -2,12 +2,12 @@
 
 import { useEffect, useState, useCallback, useMemo } from "react";
 import {
-  Clock,
-  CalendarRange,
-  Briefcase,
-  CalendarCheck2,
-  Clock3,
-} from "lucide-react";
+  IconClock as Clock,
+  IconCalendarWeek as CalendarRange,
+  IconBriefcase as Briefcase,
+  IconCalendarCheck as CalendarCheck2,
+  IconClock as Clock3,
+} from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatCard, StatSkeleton } from "@/components/ui/stat-card";

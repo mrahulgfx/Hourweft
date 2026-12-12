@@ -1,7 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FileSpreadsheet, FileText, Loader2 } from "lucide-react";
+import {
+  IconFileSpreadsheet as FileSpreadsheet,
+  IconFileText as FileText,
+  IconLoader2 as Loader2,
+} from "@tabler/icons-react";
 import {
   Dialog,
   DialogContent,

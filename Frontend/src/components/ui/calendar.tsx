@@ -2,7 +2,10 @@
 
 import * as React from "react";
 import { DayPicker, DayFlag, SelectionState, UI } from "react-day-picker";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  IconChevronLeft as ChevronLeft,
+  IconChevronRight as ChevronRight,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 function Chevron({ orientation, className }: { className?: string; orientation?: "up" | "down" | "left" | "right" }) {

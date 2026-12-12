@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
+import { IconSearch as Search } from "@tabler/icons-react";
 import { openSearch } from "@/components/command-palette";
 import { Logo } from "@/components/logo";
 import { Avatar } from "@/components/avatar";

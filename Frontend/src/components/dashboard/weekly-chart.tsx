@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { TrendingUp } from "lucide-react";
+import { IconTrendingUp as TrendingUp } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import {
   formatDateToISO,

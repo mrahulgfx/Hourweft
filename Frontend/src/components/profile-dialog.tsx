@@ -1,7 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Camera, Mail } from "lucide-react";
+import {
+  IconCamera as Camera,
+  IconMail as Mail,
+} from "@tabler/icons-react";
 import { toast } from "sonner";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Avatar } from "@/components/avatar";

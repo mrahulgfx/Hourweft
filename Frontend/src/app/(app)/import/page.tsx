@@ -1,7 +1,14 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { UploadCloud, FileSpreadsheet, FileText, X, Trash2, AlertTriangle } from "lucide-react";
+import {
+  IconCloudUpload as UploadCloud,
+  IconFileSpreadsheet as FileSpreadsheet,
+  IconFileText as FileText,
+  IconX as X,
+  IconTrash as Trash2,
+  IconAlertTriangle as AlertTriangle,
+} from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

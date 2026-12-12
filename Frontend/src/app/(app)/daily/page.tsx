@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState, useMemo, useCallback } from "react";
-import { Clock3, ListChecks, Hourglass } from "lucide-react";
+import {
+  IconClock as Clock3,
+  IconListCheck as ListChecks,
+  IconHourglass as Hourglass,
+} from "@tabler/icons-react";
 import { DateNavigator } from "@/components/ui/date-navigator";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

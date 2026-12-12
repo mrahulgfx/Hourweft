@@ -1,7 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronsUpDown, CircleUserRound, KeyRound, LogOut, MonitorCog, Moon, Sun } from "lucide-react";
+import {
+  IconCheck as Check,
+  IconSelector as ChevronsUpDown,
+  IconUserCircle as CircleUserRound,
+  IconKey as KeyRound,
+  IconLogout as LogOut,
+  IconDeviceDesktopCog as MonitorCog,
+  IconMoon as Moon,
+  IconSun as Sun,
+} from "@tabler/icons-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Avatar } from "@/components/avatar";
 import { ProfileDialog } from "@/components/profile-dialog";

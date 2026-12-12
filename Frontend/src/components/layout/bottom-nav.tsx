@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clock3, CalendarDays, LayoutDashboard, Settings, Plus } from "lucide-react";
+import {
+  IconClock as Clock3,
+  IconCalendar as CalendarDays,
+  IconLayoutDashboard as LayoutDashboard,
+  IconSettings as Settings,
+  IconPlus as Plus,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { useAddEntry } from "@/components/add-entry-provider";
 

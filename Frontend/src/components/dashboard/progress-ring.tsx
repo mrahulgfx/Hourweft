@@ -1,6 +1,6 @@
 "use client";
 
-import { Target } from "lucide-react";
+import { IconTarget as Target } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 interface ProgressRingProps {

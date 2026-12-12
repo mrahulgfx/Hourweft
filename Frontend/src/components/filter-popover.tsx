@@ -1,7 +1,10 @@
 "use client";
 
 import * as PopoverPrimitive from "@radix-ui/react-popover";
-import { Filter, RotateCcw } from "lucide-react";
+import {
+  IconFilter as Filter,
+  IconRotate as RotateCcw,
+} from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

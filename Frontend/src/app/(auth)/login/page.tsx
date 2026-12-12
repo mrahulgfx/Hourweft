@@ -6,7 +6,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import NextImage from "next/image";
 import { useForm, type UseFormReturn } from "react-hook-form";
 import { z } from "zod";
-import { Camera, CheckCircle2, Eye, EyeOff, KeyRound, Lock, Mail, ShieldQuestion, User, UserPlus } from "lucide-react";
+import {
+  IconCamera as Camera,
+  IconCircleCheck as CheckCircle2,
+  IconEye as Eye,
+  IconEyeOff as EyeOff,
+  IconKey as KeyRound,
+  IconLock as Lock,
+  IconMail as Mail,
+  IconShieldQuestion as ShieldQuestion,
+  IconUser as User,
+  IconUserPlus as UserPlus,
+} from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -188,7 +199,7 @@ export default function AuthPage() {
                   register.clearErrors();
                 }}
                 className={cn(
-                  "flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-all",
+                  "flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold transition-all sm:px-3",
                   mode === m
                     ? "bg-white text-slate-900 shadow-sm"
                     : "text-slate-500 hover:text-slate-700"

@@ -1,7 +1,11 @@
 "use client";
 
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown, Clock3 } from "lucide-react";
+import {
+  IconCheck as Check,
+  IconChevronDown as ChevronDown,
+  IconClock as Clock3,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 function generateTimes(step = 15): { value: string; label: string }[] {

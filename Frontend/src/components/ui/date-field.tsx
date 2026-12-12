@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
-import { CalendarIcon } from "lucide-react";
+import { IconCalendar as CalendarIcon } from "@tabler/icons-react";
 import { Calendar } from "@/components/ui/calendar";
 import { formatDateToISO, parseISO } from "@/lib/constants";
 import { cn } from "@/lib/utils";

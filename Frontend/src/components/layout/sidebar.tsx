@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ArrowLeftToLine,
-  ArrowRightToLine,
-  CalendarDays,
-  Clock3,
-  LayoutDashboard,
-  Search,
-  Settings,
-  UploadCloud,
-} from "lucide-react";
+  IconLayoutSidebarLeftCollapse as ArrowLeftToLine,
+  IconLayoutSidebarLeftExpand as ArrowRightToLine,
+  IconCalendar as CalendarDays,
+  IconClock as Clock3,
+  IconLayoutDashboard as LayoutDashboard,
+  IconSearch as Search,
+  IconSettings as Settings,
+  IconCloudUpload as UploadCloud,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { openSearch } from "@/components/command-palette";
 import { Logo } from "@/components/logo";

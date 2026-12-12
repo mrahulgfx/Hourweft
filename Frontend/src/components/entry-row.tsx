@@ -1,6 +1,11 @@
 "use client";
 
-import { MoreVertical, Pencil, Copy, Trash2 } from "lucide-react";
+import {
+  IconDotsVertical as MoreVertical,
+  IconPencil as Pencil,
+  IconCopy as Copy,
+  IconTrash as Trash2,
+} from "@tabler/icons-react";
 import {
   DropdownMenu,
   DropdownMenuContent,

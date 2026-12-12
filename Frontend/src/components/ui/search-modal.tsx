@@ -2,7 +2,10 @@
 
 import * as React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Search } from "lucide-react";
+import {
+  IconPlus as Plus,
+  IconSearch as Search,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 /**

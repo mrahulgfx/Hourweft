@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState, useCallback, useMemo } from "react";
-import { FileDown, Search } from "lucide-react";
+import {
+  IconFileDownload as FileDown,
+  IconSearch as Search,
+} from "@tabler/icons-react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DateNavigator } from "@/components/ui/date-navigator";
 import { Button } from "@/components/ui/button";
@@ -346,7 +349,7 @@ function DayGroups({ groups }: { groups: { date: string; entries: WorkEntry[]; t
     <div className="space-y-6">
       {groups.map((group) => (
         <div key={group.date}>
-          <div className="mb-2 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-700">
+          <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-700">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {formatLongDate(group.date)}
@@ -363,8 +366,8 @@ function DayGroups({ groups }: { groups: { date: string; entries: WorkEntry[]; t
           </div>
           <Card className="divide-y divide-slate-100 p-2 dark:divide-slate-800">
             {group.entries.map((entry) => (
-              <div key={entry.id} className="flex items-center gap-4 rounded-lg px-3 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <div className="hidden w-28 shrink-0 sm:block">
+              <div key={entry.id} className="flex items-start gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-ink/5 dark:hover:bg-ink/8">
+                <div className="hidden w-24 shrink-0 pt-0.5 text-right sm:block">
                   {entry.startTime && entry.endTime ? (
                     <>
                       <span className="text-tabular block text-sm font-medium text-slate-900 dark:text-slate-100">
@@ -375,18 +378,25 @@ function DayGroups({ groups }: { groups: { date: string; entries: WorkEntry[]; t
                       </span>
                     </>
                   ) : (
-                    <span className="text-xs text-ink-muted">—</span>
+                    <span className="mt-1 block text-xs text-ink-muted">—</span>
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className={cn("h-2 w-2 shrink-0 rounded-full", categoryStyle(entry.category).dot)} />
                     <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{entry.project}</span>
-                    <span className="truncate text-xs text-ink-muted">{entry.category}</span>
+                    <span className="hidden shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-ink-secondary sm:inline dark:bg-raised">
+                      {entry.category}
+                    </span>
+                    {entry.startTime && entry.endTime && (
+                      <span className="text-tabular text-meta text-ink-muted sm:hidden">
+                        {formatTimeShort(entry.startTime)} – {formatTimeShort(entry.endTime)}
+                      </span>
+                    )}
                   </div>
-                  <p className="truncate text-sm text-slate-600 dark:text-slate-400">{entry.description}</p>
+                  <p className="mt-0.5 truncate text-sm text-ink-secondary">{entry.description}</p>
                 </div>
-                <span className="text-tabular shrink-0 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <span className="text-tabular shrink-0 text-sm font-semibold text-ink">
                   {formatDuration(entry.hours)}
                 </span>
               </div>

@@ -2,7 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarDays, Clock3, FileText, LayoutDashboard, Plus, Settings, UploadCloud } from "lucide-react";
+import {
+  IconCalendar as CalendarDays,
+  IconClock as Clock3,
+  IconFileText as FileText,
+  IconLayoutDashboard as LayoutDashboard,
+  IconPlus as Plus,
+  IconSettings as Settings,
+  IconCloudUpload as UploadCloud,
+} from "@tabler/icons-react";
 import { SearchModal, type QuickAction, type SearchResult } from "@/components/ui/search-modal";
 import { EntryDrawer } from "@/components/entry-drawer";
 import { notifySaved, useAddEntry } from "@/components/add-entry-provider";

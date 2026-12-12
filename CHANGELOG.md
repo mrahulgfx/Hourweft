@@ -36,4 +36,12 @@ Polish within the existing layout and components. No copy changed. Checked in th
 - The bottom-nav "+" button grew from 36px to 44px (touch target) and gained hover and focus-visible states; nav items are at least 56px tall.
 
 ### Login
-- Pointer cursor on the Sign in / Create account tabs and buttons (global fix). Nothing else changed.
+- Pointer cursor on the Sign in / Create account tabs and buttons (global fix).
+- At 375px the "Create account" tab wrapped onto two lines; it now stays on one. (`login/page.tsx`)
+
+### Icons: Tabler
+- Every icon now comes from `@tabler/icons-react` (added); `lucide-react` is removed. The imports are aliased to the old local names (`IconClock as Clock3`), so no JSX changed. The sidebar collapse/expand icons are now Tabler's sidebar icons. (`package.json`, 29 files in `src`)
+- `components.json` now has `"iconLibrary": "tabler"`, so future `shadcn add` installs use Tabler.
+
+### Timesheet rows
+- Day-view rows now match the shared entry row: the category shows as a chip, the time column is right-aligned, and phones show the time range inline. (`timesheet/page.tsx`)

@@ -5,7 +5,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { toast } from "sonner";
-import { UserCircle2, Clock3, SlidersHorizontal, Sun } from "lucide-react";
+import {
+  IconUserCircle as UserCircle2,
+  IconClock as Clock3,
+  IconAdjustmentsHorizontal as SlidersHorizontal,
+  IconSun as Sun,
+} from "@tabler/icons-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
