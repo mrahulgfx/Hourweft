@@ -39,6 +39,16 @@ Polish within the existing layout and components. No copy changed. Checked in th
 - Pointer cursor on the Sign in / Create account tabs and buttons (global fix).
 - At 375px the "Create account" tab wrapped onto two lines; it now stays on one. (`login/page.tsx`)
 
+### Sign in / Create account redesign
+- Layout: split screen. Form on the left with the logo pinned top and the note pinned bottom; on the right an inset deep-navy brand panel with a soft brand-blue glow. The animated light-lines background and the floating card are gone. (`login/page.tsx`)
+- Brand visual: a fine woven grid with a few lit threads (logged hours woven into the week), in its own band so no text sits over it. Threads draw in once; off under reduced motion. (`components/weave.tsx`, `globals.css` `weft-in`)
+- Phones: a short woven band with the tagline replaces the panel.
+- Create account is now two steps, Basic details then Security, with a stepper. Continue checks only step 1's fields; Back keeps what was typed.
+- Icons: Login2 / IdBadge2 tabs, At (email), LockPassword, UserSquareRounded (name), CameraPlus and PhotoUp (photo), ShieldLock, and one icon per feature (ClockEdit, CalendarStats, FileExport).
+- Placeholders: every field has one (`name@company.com`, `Enter your password`, `Your full name`, `Type your answer`).
+- Dark mode: the page used to force light mode (in the page and in the first-paint script in `lib/theme.tsx`); it now follows the user's theme, with all colours on the theme tokens.
+- Inputs and buttons 48px tall; error text `red-600`/`red-400` for contrast.
+
 ### Icons: Tabler
 - Every icon now comes from `@tabler/icons-react` (added); `lucide-react` is removed. The imports are aliased to the old local names (`IconClock as Clock3`), so no JSX changed. The sidebar collapse/expand icons are now Tabler's sidebar icons. (`package.json`, 29 files in `src`)
 - `components.json` now has `"iconLibrary": "tabler"`, so future `shadcn add` installs use Tabler.

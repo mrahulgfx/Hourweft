@@ -126,7 +126,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggle, reapply }}>
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){try{if(window.location.pathname.indexOf('/login')===0){document.documentElement.classList.remove('dark');return;}var t=localStorage.getItem('worklog_theme');if(t==='light'){document.documentElement.classList.remove('dark');}else if(t==='dark'){document.documentElement.classList.add('dark');}else{var m=window.matchMedia('(prefers-color-scheme: dark)');if(m.matches){document.documentElement.classList.add('dark');}}window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){if(window.location.pathname.indexOf('/login')===0)return;var t=localStorage.getItem('worklog_theme');if(t!=='light'&&t!=='dark'){if(e.matches){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}});}catch(err){}})();`,
+          __html: `(function(){try{var t=localStorage.getItem('worklog_theme');if(t==='light'){document.documentElement.classList.remove('dark');}else if(t==='dark'){document.documentElement.classList.add('dark');}else{var m=window.matchMedia('(prefers-color-scheme: dark)');if(m.matches){document.documentElement.classList.add('dark');}}window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){var t=localStorage.getItem('worklog_theme');if(t!=='light'&&t!=='dark'){if(e.matches){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}});}catch(err){}})();`,
         }}
       />
       {children}

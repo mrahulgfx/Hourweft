@@ -205,6 +205,17 @@ body {
   animation: rise 0.3s ease-out both;
 }
 
+/* Sign-in weave: each thread draws in from the left. */
+@keyframes weft-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.animate-weft-in {
+  animation: weft-in 0.25s ease-out both;
+}
+
 @keyframes slide-in-right {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
