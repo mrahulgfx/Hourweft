@@ -48,6 +48,9 @@ Polish within the existing layout and components. No copy changed. Checked in th
 - Placeholders: every field has one (`name@company.com`, `Enter your password`, `Your full name`, `Type your answer`).
 - Dark mode: the page used to force light mode (in the page and in the first-paint script in `lib/theme.tsx`); it now follows the user's theme, with all colours on the theme tokens.
 - Inputs and buttons 48px tall; error text `red-600`/`red-400` for contrast.
+- Profile photo removed from Create account; it is set later from the Profile dialog.
+- Transitions: the active tab pill slides between Sign in and Create account; switching forms fades the old one out (150ms) before the new one rises in (240ms); Create account steps slide in from the side they come from. Under reduced motion everything switches at once.
+- Spacing on one rhythm: tabs to heading 40px, heading to fields 32px, field to field 16px, label to input 8px, last field to the main button 24px (forms are flex columns, so the gaps are exact).
 
 ### Icons: Tabler
 - Every icon now comes from `@tabler/icons-react` (added); `lucide-react` is removed. The imports are aliased to the old local names (`IconClock as Clock3`), so no JSX changed. The sidebar collapse/expand icons are now Tabler's sidebar icons. (`package.json`, 29 files in `src`)

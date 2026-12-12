@@ -1,15 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import NextImage from "next/image";
 import { useForm, type UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 import {
   IconAt,
   IconCalendarStats,
-  IconCameraPlus,
   IconCheck,
   IconCircleCheck,
   IconClockEdit,
@@ -19,7 +18,6 @@ import {
   IconIdBadge2,
   IconLockPassword,
   IconLogin2,
-  IconPhotoUp,
   IconShieldLock,
   IconUserSquareRounded,
 } from "@tabler/icons-react";
@@ -31,7 +29,6 @@ import { Logo } from "@/components/logo";
 import { Weave } from "@/components/weave";
 import { cn } from "@/lib/utils";
 import { api, setToken } from "@/lib/api";
-import { compressImage } from "@/lib/image";
 
 const SECURITY_QUESTIONS = [
   "What was the name of your first pet?",
@@ -58,6 +55,16 @@ type LoginValues = z.infer<typeof loginSchema>;
 type RegisterValues = z.infer<typeof registerSchema>;
 type Mode = "signin" | "register" | "forgot";
 
+// Old content leaves first (150ms), new content follows (240ms); never both at once.
+// Reduced motion: MotionConfig only stops movement, so fades are zeroed here too.
+function swap(reduce: boolean | null, from: { x?: number; y?: number } = { y: 8 }) {
+  return {
+    initial: { opacity: 0, ...from },
+    animate: { opacity: 1, x: 0, y: 0, transition: { duration: reduce ? 0 : 0.24, ease: "easeOut" } },
+    exit: { opacity: 0, transition: { duration: reduce ? 0 : 0.15, ease: "easeIn" } },
+  } as const;
+}
+
 function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : "Something went wrong. Please try again.";
 }
@@ -65,12 +72,11 @@ function errorMessage(err: unknown): string {
 export default function AuthPage() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("signin");
+  const reduce = useReducedMotion();
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
 
-  const [avatar, setAvatar] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -83,17 +89,6 @@ export default function AuthPage() {
     resolver: zodResolver(registerSchema),
     defaultValues: { email: "", password: "", securityQuestion: "", securityAnswer: "" },
   });
-
-  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const dataUrl = await compressImage(file);
-      setAvatar(dataUrl);
-    } catch (err) {
-      setServerError(errorMessage(err));
-    }
-  };
 
   const onLogin = async (values: LoginValues) => {
     setSubmitting(true);
@@ -116,7 +111,6 @@ export default function AuthPage() {
       const { token } = await api.auth.register({
         ...values,
         name: values.name?.trim() || undefined,
-        image: avatar ?? undefined,
       });
       setToken(token);
       router.replace("/");
@@ -128,6 +122,7 @@ export default function AuthPage() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="grid min-h-dvh bg-page lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <main className="flex min-h-dvh flex-col px-5 py-6 sm:px-10 lg:px-16 lg:py-10">
         <div className="flex items-center gap-3">
@@ -158,24 +153,33 @@ export default function AuthPage() {
                   register.clearErrors();
                 }}
                 className={cn(
-                  "flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
-                  mode === m
-                    ? "bg-card text-ink shadow-[0_1px_2px_rgb(15_23_42/0.08),0_0_0_1px_rgb(15_23_42/0.04)] dark:bg-raised"
-                    : "text-ink-muted hover:text-ink"
+                  "relative flex h-10 items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
+                  mode === m ? "text-ink" : "text-ink-muted hover:text-ink"
                 )}
               >
-                {m === "signin" ? <IconLogin2 className="h-4 w-4" /> : <IconIdBadge2 className="h-4 w-4" />}
-                {m === "signin" ? "Sign in" : "Create account"}
+                {mode === m && (
+                  <motion.span
+                    layoutId="auth-tab-pill"
+                    transition={{ type: "spring", bounce: 0.15, duration: 0.3 }}
+                    className="absolute inset-0 rounded-lg bg-card shadow-[0_1px_2px_rgb(15_23_42/0.08),0_0_0_1px_rgb(15_23_42/0.04)] dark:bg-raised"
+                  />
+                )}
+                <span className="relative flex items-center gap-2">
+                  {m === "signin" ? <IconLogin2 className="h-4 w-4" /> : <IconIdBadge2 className="h-4 w-4" />}
+                  {m === "signin" ? "Sign in" : "Create account"}
+                </span>
               </button>
             ))}
           </div>
 
           {serverError && (
-            <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+            <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
               {serverError}
             </div>
           )}
 
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={mode} {...swap(reduce)}>
           {mode === "signin" ? (
             <SignInForm
               register={login}
@@ -192,14 +196,12 @@ export default function AuthPage() {
               showPassword={showPassword}
               onTogglePassword={() => setShowPassword((s) => !s)}
               onSubmit={onRegister}
-              avatar={avatar}
-              fileRef={fileRef}
-              onFile={onFile}
-              onClearAvatar={() => setAvatar(null)}
             />
           ) : (
             <ForgotPasswordForm onDone={() => setMode("signin")} />
           )}
+          </motion.div>
+          </AnimatePresence>
 
         </div>
 
@@ -246,6 +248,7 @@ export default function AuthPage() {
         </div>
       </aside>
     </div>
+    </MotionConfig>
   );
 }
 
@@ -259,7 +262,7 @@ function Field({
   hint?: React.ReactNode;
 }) {
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col gap-2">
       <Label className="text-sm font-medium text-ink-secondary">{label}</Label>
       {children}
       {hint}
@@ -289,8 +292,8 @@ function SignInForm({
   } = register;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-      <div>
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
+      <div className="mb-4">
         <h2 className="font-heading text-[32px] font-bold leading-tight tracking-tight text-ink">
           Welcome back
         </h2>
@@ -342,12 +345,12 @@ function SignInForm({
       <button
         type="button"
         onClick={onForgot}
-        className="block text-sm font-medium text-brand-600 transition-colors hover:text-brand-700"
+        className="self-start text-sm font-medium text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
       >
         Forgot password?
       </button>
 
-      <Button type="submit" size="lg" className="h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]" disabled={submitting}>
+      <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]" disabled={submitting}>
         {submitting ? "Signing in…" : "Sign in"}
       </Button>
     </form>
@@ -360,20 +363,12 @@ function RegisterForm({
   showPassword,
   onTogglePassword,
   onSubmit,
-  avatar,
-  fileRef,
-  onFile,
-  onClearAvatar,
 }: {
   register: UseFormReturn<RegisterValues>;
   submitting: boolean;
   showPassword: boolean;
   onTogglePassword: () => void;
   onSubmit: (values: RegisterValues) => void;
-  avatar: string | null;
-  fileRef: React.RefObject<HTMLInputElement | null>;
-  onFile: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  onClearAvatar: () => void;
 }) {
   const {
     handleSubmit,
@@ -382,6 +377,7 @@ function RegisterForm({
     formState: { errors },
   } = register;
   const [step, setStep] = useState<1 | 2>(1);
+  const reduce = useReducedMotion();
 
   // Step 1 checks only its own fields, so Enter there never shows security errors early.
   const next = async () => {
@@ -398,10 +394,10 @@ function RegisterForm({
             }
           : handleSubmit(onSubmit)
       }
-      className="space-y-5"
+      className="flex flex-col gap-4"
       noValidate
     >
-      <div>
+      <div className="mb-2">
         <h2 className="font-heading text-[32px] font-bold leading-tight tracking-tight text-ink">
           Create your account
         </h2>
@@ -410,7 +406,7 @@ function RegisterForm({
         </p>
       </div>
 
-      <ol className="flex items-center gap-3 pb-1">
+      <ol className="mb-4 flex items-center gap-3">
         {(["Basic details", "Security"] as const).map((label, i) => {
           const n = i + 1;
           const current = step === n;
@@ -436,47 +432,13 @@ function RegisterForm({
         })}
       </ol>
 
+      <AnimatePresence mode="wait" initial={false}>
       {step === 1 ? (
-        <>
-          <div className="flex items-center gap-4">
-            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-50 text-brand-600 ring-1 ring-border dark:bg-brand-500/15 dark:text-brand-300">
-              {avatar ? (
-                <NextImage
-                  src={avatar}
-                  alt="Avatar preview"
-                  fill
-                  unoptimized
-                  className="object-cover"
-                />
-              ) : (
-                <IconCameraPlus className="h-6 w-6" />
-              )}
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <Button type="button" variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-                  <IconPhotoUp className="h-4 w-4" />
-                  Upload photo
-                </Button>
-                {avatar && (
-                  <Button type="button" variant="ghost" size="sm" onClick={onClearAvatar}>
-                    Remove
-                  </Button>
-                )}
-              </div>
-              <p className="text-xs text-ink-muted">
-                PNG or JPG · optional
-              </p>
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={onFile}
-              />
-            </div>
-          </div>
-
+        <motion.div
+          key="details"
+          className="flex flex-col gap-4"
+          {...swap(reduce, { x: -16 })}
+        >
           <Field label="Name (optional)">
             <div className="relative">
               <IconUserSquareRounded className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
@@ -531,12 +493,16 @@ function RegisterForm({
             {errors.password && <p className="text-sm text-red-600 dark:text-red-400">{errors.password.message}</p>}
           </Field>
 
-          <Button type="submit" size="lg" className="h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]">
+          <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]">
             Continue
           </Button>
-        </>
+        </motion.div>
       ) : (
-        <>
+        <motion.div
+          key="security"
+          className="flex flex-col gap-4"
+          {...swap(reduce, { x: 16 })}
+        >
           <Field label="Security question">
             <Select
               className="h-12"
@@ -571,7 +537,7 @@ function RegisterForm({
             )}
           </Field>
 
-          <div className="flex gap-3">
+          <div className="mt-2 flex gap-3">
             <Button type="button" variant="outline" size="lg" className="h-12" disabled={submitting} onClick={() => setStep(1)}>
               Back
             </Button>
@@ -579,8 +545,9 @@ function RegisterForm({
               {submitting ? "Creating account…" : "Create account"}
             </Button>
           </div>
-        </>
+        </motion.div>
       )}
+      </AnimatePresence>
     </form>
   );
 }
@@ -673,10 +640,10 @@ function ForgotPasswordForm({ onDone }: { onDone: () => void }) {
         else if (step === "answer") void verifyAnswer();
         else if (step === "reset") void doReset();
       }}
-      className="space-y-5"
+      className="flex flex-col gap-4"
       noValidate
     >
-      <div>
+      <div className="mb-4">
         <h2 className="font-heading text-[32px] font-bold leading-tight tracking-tight text-ink">
           {heading}
         </h2>
@@ -690,7 +657,7 @@ function ForgotPasswordForm({ onDone }: { onDone: () => void }) {
       )}
 
       {step !== "done" && (
-        <ol className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+        <ol className="mb-4 flex items-center gap-1.5 text-xs font-medium text-ink-muted">
           {(["email", "answer", "reset"] as const).map((s, i) => {
             const currentIdx = (["email", "answer", "reset"] as const).indexOf(step);
             return (
@@ -783,12 +750,12 @@ function ForgotPasswordForm({ onDone }: { onDone: () => void }) {
               You can now sign in with your new password.
             </p>
           </div>
-          <Button type="button" size="lg" className="w-full text-base" onClick={onDone}>
+          <Button type="button" size="lg" className="h-12 w-full text-base" onClick={onDone}>
             Back to sign in
           </Button>
         </div>
       ) : (
-        <Button type="submit" size="lg" className="h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]" disabled={busy}>
+        <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]" disabled={busy}>
           {busy
             ? "Please wait…"
             : step === "email"
