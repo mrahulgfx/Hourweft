@@ -19,6 +19,9 @@ Polish within the existing layout. No copy changed. Every screen and dialog chec
 - Monthly Target: the ring shows one decimal (7.5h) like the line above it; it used to round to whole hours (8h). (`dashboard/progress-ring.tsx`)
 - Weekly Activity day labels and the ring percentage are no longer uppercase with wide tracking; bars no longer animate with `transition-all`. (`dashboard/weekly-chart.tsx`, `dashboard/progress-ring.tsx`)
 
+### Daily Log
+- Fixed: stepping to another day showed "No work logged on this day" for about a second, even on days with entries, because the page threw away its list and refetched the whole month on every day change. It now keeps each loaded month and filters the day from it, so days in the same month switch at once. A new month shows the loading skeleton until its entries arrive instead of a false empty state, and a late reply can no longer overwrite a newer one. (`app/(app)/daily/page.tsx`)
+
 ### Timesheet
 - Month view "Week N" labels and the week grid's day labels lose the uppercase tracking class. (`app/(app)/timesheet/page.tsx`)
 

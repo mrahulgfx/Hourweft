@@ -28,31 +28,34 @@ import type { WorkEntry } from "@/lib/constants";
 
 export default function DailyLogPage() {
   const [day, setDay] = useState<string>(todayISO());
-  const [entries, setEntries] = useState<WorkEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Entries per loaded month ("2026-12"). Stepping days inside a month reads from here
+  // instead of refetching, and a late reply can only fill its own month.
+  const [byMonth, setByMonth] = useState<Record<string, WorkEntry[]>>({});
   const [addOpen, setAddOpen] = useState(false);
   const [editing, setEditing] = useState<WorkEntry | null>(null);
   const [deleting, setDeleting] = useState<WorkEntry | null>(null);
 
+  const monthKey = day.slice(0, 7);
+  const loading = !(monthKey in byMonth);
+  const entries = useMemo(
+    () => (byMonth[monthKey] ?? []).filter((e) => e.workDate === day),
+    [byMonth, monthKey, day]
+  );
+
   const load = useCallback(async () => {
-    const month = Number(day.slice(5, 7));
-    const year = Number(day.slice(0, 4));
-    const res = await api.entries.list(month, year);
-    setEntries(res.entries.filter((e) => e.workDate === day));
-  }, [day]);
+    const res = await api.entries.list(Number(monthKey.slice(5, 7)), Number(monthKey.slice(0, 4)));
+    setByMonth((m) => ({ ...m, [monthKey]: res.entries }));
+  }, [monthKey]);
 
   useEffect(() => {
-    let cancelled = false;
     Promise.resolve()
       .then(load)
-      .catch((err) => console.error(err))
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [load]);
+      .catch((err) => {
+      console.error(err);
+      // Stop the skeleton and show the empty state, as before.
+      setByMonth((m) => (monthKey in m ? m : { ...m, [monthKey]: [] }));
+    });
+  }, [load, monthKey]);
 
   useEffect(() => {
     const handler = () => {
@@ -147,7 +150,7 @@ export default function DailyLogPage() {
           </h2>
           {isStartOfWeek && <span className="text-xs text-ink-muted">Start of week</span>}
         </div>
-        {entries.length === 0 ? (
+        {loading ? null : entries.length === 0 ? (
           <p className="py-6 text-center text-sm text-ink-muted">
             No entries for this day.
           </p>
@@ -160,7 +163,7 @@ export default function DailyLogPage() {
         <h2 className="mb-4 text-section-heading text-slate-900 dark:text-slate-100">
           Detailed Log
         </h2>
-        {entries.length === 0 ? (
+        {loading ? null : entries.length === 0 ? (
           <EmptyState
             icon={Clock3}
             title="No work logged on this day"
