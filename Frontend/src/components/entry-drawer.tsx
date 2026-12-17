@@ -176,7 +176,7 @@ export function EntryDrawer({
                 invalid={!!errors.workDate}
                 onChange={(iso) => setValue("workDate", iso, { shouldValidate: true, shouldDirty: true })}
               />
-              {errors.workDate && <p className="text-sm text-red-500">{errors.workDate.message}</p>}
+              {errors.workDate && <p className="text-sm text-red-600 dark:text-red-400">{errors.workDate.message}</p>}
             </div>
 
             <div className="space-y-2">
@@ -188,7 +188,7 @@ export function EntryDrawer({
                 placeholder="What did you work on?"
                 aria-invalid={!!errors.description}
               />
-              {errors.description && <p className="text-sm text-red-500">{errors.description.message}</p>}
+              {errors.description && <p className="text-sm text-red-600 dark:text-red-400">{errors.description.message}</p>}
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -208,7 +208,7 @@ export function EntryDrawer({
                     <option key={p} value={p} />
                   ))}
                 </datalist>
-                {errors.project && <p className="text-sm text-red-500">{errors.project.message}</p>}
+                {errors.project && <p className="text-sm text-red-600 dark:text-red-400">{errors.project.message}</p>}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="category">Category</Label>
@@ -229,7 +229,7 @@ export function EntryDrawer({
                   onChange={(v) => setValue("startTime", v, { shouldValidate: true, shouldDirty: true })}
                   invalid={!!errors.startTime}
                 />
-                {errors.startTime && <p className="text-sm text-red-500">{errors.startTime.message}</p>}
+                {errors.startTime && <p className="text-sm text-red-600 dark:text-red-400">{errors.startTime.message}</p>}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="endTime">End time</Label>
@@ -239,7 +239,7 @@ export function EntryDrawer({
                   onChange={(v) => setValue("endTime", v, { shouldValidate: true, shouldDirty: true })}
                   invalid={!!errors.endTime}
                 />
-                {errors.endTime && <p className="text-sm text-red-500">{errors.endTime.message}</p>}
+                {errors.endTime && <p className="text-sm text-red-600 dark:text-red-400">{errors.endTime.message}</p>}
               </div>
             </div>
 
@@ -255,7 +255,7 @@ export function EntryDrawer({
                 className="cursor-not-allowed bg-slate-50 dark:bg-slate-800/40"
                 aria-invalid={!!errors.hours}
               />
-              {errors.hours && <p className="text-sm text-red-500">{errors.hours.message}</p>}
+              {errors.hours && <p className="text-sm text-red-600 dark:text-red-400">{errors.hours.message}</p>}
             </div>
 
             <div className="space-y-2">
