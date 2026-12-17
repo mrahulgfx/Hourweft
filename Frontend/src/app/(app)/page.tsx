@@ -138,7 +138,7 @@ export default function DashboardPage() {
           <h1 className="text-page-title text-slate-900 dark:text-slate-100">
             {firstName ? (
               <>
-                {greeting()}, <span className="text-brand-600 dark:text-brand-400">{firstName}</span>
+                {greeting()}, {firstName}
               </>
             ) : (
               "Overview"
@@ -198,7 +198,7 @@ export default function DashboardPage() {
             <h2 className="text-section-heading text-slate-900 dark:text-slate-100">
               Today&apos;s Timeline
             </h2>
-            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+            <span className="text-tabular text-sm font-medium text-ink-muted">
               {formatDuration(todayTotal)}
             </span>
           </div>

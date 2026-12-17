@@ -1,6 +1,5 @@
 "use client";
 
-import { IconTarget as Target } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 interface ProgressRingProps {
@@ -21,16 +20,11 @@ export function ProgressRing({ value, target, label }: ProgressRingProps) {
 
   return (
     <div className="p-5">
-      <div className="mb-5 flex items-center gap-2.5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-500/15">
-          <Target className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold text-ink">{label}</h3>
-          <p className="text-xs text-ink-muted">
-            {value.toFixed(1)}h of {target}h target
-          </p>
-        </div>
+      <div className="mb-4">
+        <h3 className="text-section-heading text-ink">{label}</h3>
+        <p className="text-tabular text-meta text-ink-muted">
+          {value.toFixed(1)}h of {target}h target
+        </p>
       </div>
 
       <div className="flex flex-col items-center">
@@ -65,7 +59,7 @@ export function ProgressRing({ value, target, label }: ProgressRingProps) {
             </span>
             <span
               className={cn(
-                "text-xs font-semibold uppercase tracking-wide",
+                "text-tabular text-xs font-semibold",
                 isOvertime ? "text-overtime" : "text-brand-600 dark:text-brand-400"
               )}
             >

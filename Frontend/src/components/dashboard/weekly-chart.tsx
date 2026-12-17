@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { IconTrendingUp as TrendingUp } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import {
   formatDateToISO,
@@ -53,20 +52,15 @@ export function WeeklyChart({
   return (
     <div>
       <div className="mb-4 flex items-start justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-500/15">
-            <TrendingUp className="h-4 w-4 text-brand-600 dark:text-brand-400" />
-          </div>
-          <div>
-            <h3 className="text-section-heading text-ink">
-              Weekly Activity
-            </h3>
-            <p className="text-tabular text-meta text-ink-muted">
-              {formatDuration(total)} logged this week
-            </p>
-          </div>
+        <div>
+          <h3 className="text-section-heading text-ink">
+            Weekly Activity
+          </h3>
+          <p className="text-tabular text-meta text-ink-muted">
+            {formatDuration(total)} logged this week
+          </p>
         </div>
-        <span className="text-sm font-semibold text-ink">
+        <span className="text-tabular text-sm font-medium text-ink-muted">
           Target {formatDuration(dailyTarget * 5)}
         </span>
       </div>
@@ -85,7 +79,7 @@ export function WeeklyChart({
               <div className="flex w-full flex-1 items-end rounded-md bg-divider">
                 <div
                   className={cn(
-                    "w-full rounded-md transition-all duration-500",
+                    "w-full rounded-md transition-colors",
                     isOver && "bg-overtime group-hover:brightness-110",
                     !isOver && day.isToday && "bg-brand-600 group-hover:brightness-110",
                     !isOver && !day.isToday && day.hours > 0 && "bg-brand-300 group-hover:bg-brand-400 dark:bg-brand-500/70"
@@ -95,7 +89,7 @@ export function WeeklyChart({
               </div>
               <span
                 className={cn(
-                  "text-xs font-semibold uppercase tracking-wide",
+                  "text-xs font-medium",
                   day.isToday ? "text-brand-600 dark:text-brand-400" : "text-ink-muted"
                 )}
               >
