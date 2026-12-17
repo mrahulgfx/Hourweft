@@ -290,7 +290,7 @@ export default function TimesheetPage() {
           {weeks.map((week, i) => (
             <Card key={week.start} className="overflow-hidden">
               <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/60 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/40">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Week {i + 1}
                 </span>
                 <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -423,7 +423,7 @@ function WeeklySheet({ entries, focus }: { entries: WorkEntry[]; focus: string }
             const dayTotal = entries.filter((e) => e.workDate === d).reduce((s, e) => s + e.hours, 0);
             return (
               <div key={d} className="text-center">
-                <p className="text-xs font-semibold uppercase text-ink-muted">{dayLabels[i]}</p>
+                <p className="text-xs font-semibold text-ink-muted">{dayLabels[i]}</p>
                 <p className="text-tabular text-xs font-semibold text-slate-700 dark:text-slate-200">{Number(d.slice(8, 10))}</p>
                 <p className="text-tabular text-xs font-medium text-ink-muted">{formatDuration(dayTotal)}</p>
               </div>
