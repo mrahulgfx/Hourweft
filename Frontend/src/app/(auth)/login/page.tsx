@@ -350,7 +350,7 @@ function SignInForm({
         Forgot password?
       </button>
 
-      <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]" disabled={submitting}>
+      <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base" disabled={submitting}>
         {submitting ? "Signing in…" : "Sign in"}
       </Button>
     </form>
@@ -493,7 +493,7 @@ function RegisterForm({
             {errors.password && <p className="text-sm text-red-600 dark:text-red-400">{errors.password.message}</p>}
           </Field>
 
-          <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]">
+          <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base">
             Continue
           </Button>
         </motion.div>
@@ -541,7 +541,7 @@ function RegisterForm({
             <Button type="button" variant="outline" size="lg" className="h-12" disabled={submitting} onClick={() => setStep(1)}>
               Back
             </Button>
-            <Button type="submit" size="lg" className="h-12 flex-1 text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]" disabled={submitting}>
+            <Button type="submit" size="lg" className="h-12 flex-1 text-base" disabled={submitting}>
               {submitting ? "Creating account…" : "Create account"}
             </Button>
           </div>
@@ -755,7 +755,7 @@ function ForgotPasswordForm({ onDone }: { onDone: () => void }) {
           </Button>
         </div>
       ) : (
-        <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--color-brand-600)]" disabled={busy}>
+        <Button type="submit" size="lg" className="mt-2 h-12 w-full text-base" disabled={busy}>
           {busy
             ? "Please wait…"
             : step === "email"
