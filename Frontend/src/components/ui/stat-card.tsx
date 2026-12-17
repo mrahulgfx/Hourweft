@@ -29,10 +29,11 @@ export function StatCard({ icon: Icon, label, value, display, formatValue, sub, 
       inset="-0.5em"
       animationDuration={6}
       className={cn(
-        "group block border border-border bg-card shadow-soft transition-shadow hover:shadow-soft-lg dark:bg-card",
+        "block border border-border bg-card shadow-soft dark:bg-card",
         className
       )}
-      glowClassName="opacity-0 transition-opacity duration-300 group-hover:opacity-60"
+      // Hover glow off: stat cards are not clickable, and hover stays neutral (design lessons, 09).
+      glowClassName="hidden"
       contentClassName="flex items-center justify-between gap-4 p-4 sm:block sm:p-5"
     >
       {/* Phones: one compact row (label left, number right); sm+: stacked card. */}
