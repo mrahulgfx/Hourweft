@@ -1,5 +1,40 @@
 # Changelog
 
+## 2026-12-17 — Design pass 2 (branch `design/ui-polish`)
+
+Polish within the existing layout. No copy changed. Every screen and dialog checked at 1440x900 and 390x844 (plus a 360px overflow check), in light and dark, with reduced motion on. Result on 78 page/size/theme combinations: no horizontal overflow, no console errors, no clickable element without a pointer cursor, no text arrows; only the "Ctrl K" key cap and the avatar initial stay at 11px (as in the first pass).
+
+### All screens
+- Fixed: `cn()` silently dropped the type-scale classes (`text-section-heading`, `text-page-title`, `text-card-metric`, `text-card-label`, `text-meta`) whenever a colour class sat next to them, because tailwind-merge read them as colours. Settings section titles rendered at 14px regular instead of the 18px section heading. (`lib/utils.ts`)
+- The avatar is solid brand blue instead of an indigo-to-violet gradient. (`avatar.tsx`)
+- Buttons and the theme toggle transition colour and transform only, not `transition-all`. (`ui/button.tsx`, `theme-toggle.tsx`)
+- Stat cards no longer glow on hover: they are not clickable, and hover stays neutral. The Vengeance UI `GlowBorderCard` wrapper stays; only its glow layer is hidden. (`ui/stat-card.tsx`)
+
+### Phones
+- The header avatar now opens the profile menu (Profile details, Change password, Appearance, Sign out). Below 768px the sidebar is hidden, so none of these could be reached before. 44px target with a focus ring; the menu opens below the avatar. (`profile-menu.tsx` gains a `placement="header"` option, `layout/mobile-top-bar.tsx`)
+
+### Overview
+- The greeting name is no longer a lone blue word in the headline. (`app/(app)/page.tsx`)
+- Weekly Activity and Monthly Target drop their icon tiles (Monthly Target's was amber, a second accent) and match the Today's Timeline header: 18px title, muted meta line, muted value on the right. (`dashboard/weekly-chart.tsx`, `dashboard/progress-ring.tsx`, `app/(app)/page.tsx`)
+- Monthly Target: the ring shows one decimal (7.5h) like the line above it; it used to round to whole hours (8h). (`dashboard/progress-ring.tsx`)
+- Weekly Activity day labels and the ring percentage are no longer uppercase with wide tracking; bars no longer animate with `transition-all`. (`dashboard/weekly-chart.tsx`, `dashboard/progress-ring.tsx`)
+
+### Timesheet
+- Month view "Week N" labels and the week grid's day labels lose the uppercase tracking class. (`app/(app)/timesheet/page.tsx`)
+
+### Date picker and menus
+- The calendar uses the brand blue for today and the selected day (was indigo); weekday labels go from 11.2px uppercase to 12px; day buttons get a visible focus ring; month arrows are darker. (`ui/calendar.tsx`)
+- The theme tick in the profile menu is brand blue (was indigo). (`profile-menu.tsx`)
+
+### Dialogs, drawer and search
+- Close buttons: a 32px target with a hover surface and a visible keyboard focus ring, instead of a faded 16px icon (the dialog's had no focus style at all). (`ui/dialog.tsx`, `ui/drawer.tsx`)
+- Dialog descriptions use the muted ink token; `slate-500` had no dark variant and fell to about 3:1 on the dark card. (`ui/dialog.tsx`)
+- Ctrl+K search: hints, counts, icons and the key cap move from `neutral-400/500` (about 2.5:1 on white) to the ink tokens. (`ui/search-modal.tsx`)
+- Form errors in the entry drawer and Settings use `red-600`/`red-400` like the sign-in form (`red-500` is under 4.5:1 on white). (`entry-drawer.tsx`, `app/(app)/settings/page.tsx`)
+
+### Sign in
+- The main buttons lose the blue drop shadow under them. (`app/(auth)/login/page.tsx`)
+
 ## 2026-12-12 — Design pass (branch `design/ui-polish`)
 
 Polish within the existing layout and components. No copy changed. Checked in the browser at 1440px and 375px, in light and dark.
