@@ -4,13 +4,11 @@ import { usePathname } from "next/navigation";
 import { IconSearch as Search } from "@tabler/icons-react";
 import { openSearch } from "@/components/command-palette";
 import { Logo } from "@/components/logo";
-import { Avatar } from "@/components/avatar";
+import { ProfileMenu } from "@/components/profile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { useAuth } from "@/components/auth/auth-provider";
 
 export function MobileTopBar() {
   const pathname = usePathname();
-  const { user } = useAuth();
   if (pathname === "/login") return null;
 
   return (
@@ -30,7 +28,7 @@ export function MobileTopBar() {
         >
           <Search className="h-[18px] w-[18px]" />
         </button>
-        <Avatar src={user?.image} name={user?.name} email={user?.email} size="sm" />
+        <ProfileMenu placement="header" />
         <ThemeToggle />
       </div>
     </header>

@@ -32,7 +32,15 @@ const THEME_OPTIONS: { value: ThemePreference; label: string; icon: typeof Sun }
   { value: "system", label: "System", icon: MonitorCog },
 ];
 
-export function ProfileMenu({ collapsed = false }: { collapsed?: boolean }) {
+// "header": the phone top bar, where the sidebar (and its menu) is hidden.
+export function ProfileMenu({
+  collapsed = false,
+  placement = "sidebar",
+}: {
+  collapsed?: boolean;
+  placement?: "sidebar" | "header";
+}) {
+  const inHeader = placement === "header";
   const { user, logout } = useAuth();
   const { theme, setTheme } = useTheme();
   const [profileOpen, setProfileOpen] = useState(false);
@@ -57,13 +65,16 @@ export function ProfileMenu({ collapsed = false }: { collapsed?: boolean }) {
           <button
             type="button"
             title={user?.name || user?.email}
+            aria-label={inHeader ? user?.name || user?.email : undefined}
             className={cn(
-              "flex w-full items-center rounded-xl px-2 py-2 text-left outline-none transition-colors hover:bg-slate-100 focus-visible:bg-slate-100 dark:hover:bg-slate-800 dark:focus-visible:bg-slate-800",
+              inHeader
+                ? "flex h-11 w-11 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                : "flex w-full items-center rounded-xl px-2 py-2 text-left outline-none transition-colors hover:bg-slate-100 focus-visible:bg-slate-100 dark:hover:bg-slate-800 dark:focus-visible:bg-slate-800",
               collapsed && "justify-center"
             )}
           >
-            <Avatar src={user?.image} name={user?.name} email={user?.email} size="md" />
-            {!collapsed && (
+            <Avatar src={user?.image} name={user?.name} email={user?.email} size={inHeader ? "sm" : "md"} />
+            {!collapsed && !inHeader && (
               <>
                 <span className="min-w-0 flex-1 px-2">
                   <span className="block truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -78,7 +89,7 @@ export function ProfileMenu({ collapsed = false }: { collapsed?: boolean }) {
             )}
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent side="top" align="start" className="w-64">
+        <DropdownMenuContent side={inHeader ? "bottom" : "top"} align={inHeader ? "end" : "start"} className="w-64">
           <DropdownMenuLabel className="flex items-center gap-2.5 px-2 py-2">
             <Avatar src={user?.image} name={user?.name} email={user?.email} size="sm" />
             <span className="min-w-0">
