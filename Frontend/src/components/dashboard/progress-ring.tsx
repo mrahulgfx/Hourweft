@@ -55,7 +55,7 @@ export function ProgressRing({ value, target, label }: ProgressRingProps) {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="font-heading text-xl font-bold tracking-tight text-ink">
-              {value.toFixed(0)}h
+              {value.toFixed(1)}h
             </span>
             <span
               className={cn(
