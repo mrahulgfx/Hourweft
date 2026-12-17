@@ -22,7 +22,7 @@ export function Avatar({ src, name, email, size = "md", className }: AvatarProps
   return (
     <div
       className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-500 to-violet-600 font-bold text-white ring-2 ring-white dark:ring-slate-800",
+        "relative flex shrink-0 items-center justify-center overflow-hidden bg-brand-600 font-semibold text-white ring-2 ring-white dark:ring-slate-800",
         SIZES[size],
         className
       )}

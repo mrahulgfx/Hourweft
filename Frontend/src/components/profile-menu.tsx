@@ -104,7 +104,7 @@ export function ProfileMenu({ collapsed = false }: { collapsed?: boolean }) {
               <option.icon className="h-4 w-4" />
               {option.label}
               {theme === option.value && (
-                <Check className="ml-auto h-4 w-4 text-indigo-500 dark:text-indigo-400" />
+                <Check className="ml-auto h-4 w-4 text-brand-600 dark:text-brand-400" />
               )}
             </DropdownMenuItem>
           ))}
