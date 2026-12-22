@@ -7,6 +7,7 @@ import {
   getMonthEnd,
   getMonthStart,
   getWeekdaysInMonth,
+  isValidDateKey,
   parseMonth,
 } from './utils';
 
@@ -41,4 +42,18 @@ test('computeMissingWeekdays returns only unlogged weekdays', () => {
   logged.delete('2026-11-10');
   logged.delete('2026-11-27');
   assert.deepEqual(computeMissingWeekdays(11, 2026, logged).map(formatDateKey), ['2026-11-10', '2026-11-27']);
+});
+
+test('isValidDateKey accepts real dates and rejects impossible or malformed ones', () => {
+  assert.equal(isValidDateKey('2026-12-22'), true);
+  assert.equal(isValidDateKey('2024-02-29'), true);
+  assert.equal(isValidDateKey('2026-02-29'), false);
+  assert.equal(isValidDateKey('2026-02-31'), false);
+  assert.equal(isValidDateKey('2026-04-31'), false);
+  assert.equal(isValidDateKey('2026-13-01'), false);
+  assert.equal(isValidDateKey('2026-00-10'), false);
+  assert.equal(isValidDateKey('2026-1-5'), false);
+  assert.equal(isValidDateKey(''), false);
+  assert.equal(isValidDateKey(undefined), false);
+  assert.equal(isValidDateKey(['2026-12-22']), false);
 });

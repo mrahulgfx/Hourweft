@@ -1,18 +1,12 @@
 import { Router, Request, Response } from 'express';
 import { authenticate } from '../middleware/auth';
 import { prisma, getUserTimezone } from '../lib/prisma';
-import { parseMonth, getMonthStart, getMonthEnd, formatDateKey, todayKeyInTimezone } from '../lib/utils';
+import { parseMonth, getMonthStart, getMonthEnd, formatDateKey, todayKeyInTimezone, isValidDateKey } from '../lib/utils';
 import type { CreateWorkEntryInput, UpdateWorkEntryInput } from '../types';
 
 const router = Router();
 
 router.use(authenticate);
-
-function isValidDate(s: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-  const d = new Date(`${s}T00:00:00Z`);
-  return !isNaN(d.getTime());
-}
 
 function isValidTime(t: string | null | undefined): boolean {
   if (t === null || t === undefined || t === '') return true;
@@ -102,7 +96,7 @@ router.post('/', async (req: Request, res: Response) => {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   try {
     const body = req.body as CreateWorkEntryInput;
-    if (!body.workDate || !isValidDate(body.workDate)) {
+    if (!body.workDate || !isValidDateKey(body.workDate)) {
       return res.status(400).json({ error: 'Invalid or missing date' });
     }
     if (!body.project || !body.project.trim()) {
@@ -153,7 +147,7 @@ router.put('/:id', async (req: Request, res: Response) => {
     if (!existing) return res.status(404).json({ error: 'Entry not found' });
 
     const body = req.body as UpdateWorkEntryInput;
-    if (body.workDate !== undefined && (!isValidDate(body.workDate) || !body.workDate)) {
+    if (body.workDate !== undefined && !isValidDateKey(body.workDate)) {
       return res.status(400).json({ error: 'Invalid date' });
     }
     if (body.project !== undefined && !body.project.trim()) {

@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { authenticate } from '../middleware/auth';
 import { prisma, getUserTimezone } from '../lib/prisma';
-import { parseMonth, getMonthStart, getMonthEnd } from '../lib/utils';
+import { parseMonth, getMonthStart, getMonthEnd, isValidDateKey } from '../lib/utils';
 import { buildExcelBuffer } from '../lib/excel';
 import { buildPdfBuffer } from '../lib/pdf';
 
@@ -25,10 +25,10 @@ const MONTH_NAMES = [
 ];
 
 function parseCustomRange(startDate?: string, endDate?: string): { start: Date; end: Date } | null {
-  if (!startDate || !endDate) return null;
+  if (!isValidDateKey(startDate) || !isValidDateKey(endDate)) return null;
   const start = new Date(`${startDate}T00:00:00.000Z`);
   const end = new Date(`${endDate}T23:59:59.999Z`);
-  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || start > end) return null;
+  if (start > end) return null;
   return { start, end };
 }
 

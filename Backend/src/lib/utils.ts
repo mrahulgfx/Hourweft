@@ -72,6 +72,16 @@ export function computeMissingWeekdays(
   });
 }
 
+/**
+ * True only for a real calendar date written as YYYY-MM-DD. `new Date('2026-02-31T00:00:00Z')`
+ * silently rolls over to 3 March, so the parsed date must round-trip to the same key.
+ */
+export function isValidDateKey(s: unknown): s is string {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && formatDateKey(d) === s;
+}
+
 export function formatDateKey(date: Date): string {
   const y = date.getUTCFullYear();
   const m = String(date.getUTCMonth() + 1).padStart(2, '0');

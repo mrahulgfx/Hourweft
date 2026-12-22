@@ -3,6 +3,7 @@ import multer from 'multer';
 import { authenticate } from '../middleware/auth';
 import { prisma } from '../lib/prisma';
 import { parseTimesheetFile } from '../lib/import-parse';
+import { isValidDateKey } from '../lib/utils';
 
 const router = Router();
 
@@ -12,12 +13,6 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
 });
-
-function isValidDate(s: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-  const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime());
-}
 
 router.post('/parse', upload.single('file'), async (req: Request, res: Response) => {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
@@ -57,7 +52,7 @@ router.post('/commit', async (req: Request, res: Response) => {
     const valid: ImportRowInput[] = [];
 
     rows.forEach((row, index) => {
-      if (!row.workDate || !isValidDate(row.workDate)) {
+      if (!row.workDate || !isValidDateKey(row.workDate)) {
         errors.push({ index, error: 'Invalid or missing date' });
         return;
       }
